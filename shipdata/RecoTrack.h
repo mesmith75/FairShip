@@ -49,6 +49,9 @@ class RecoTrack : public TObject {
   Double_t chi2() const { return m_chi2; }
   Double_t nDoF() const { return m_nDoF; }
   UInt_t nMeasurements() const { return m_nMeasurements; }
+  /// Fitted smoothed track positions, in cm, in the global SHiP frame, ordered
+  /// along the track in increasing z. Only includes the positions that were
+  /// included in the track fit.
   const std::vector<Double_t>& GetXFittedPoints() const { return m_x_fits; }
   const std::vector<Double_t>& GetYFittedPoints() const { return m_y_fits; }
   const std::vector<Double_t>& GetZFittedPoints() const { return m_z_fits; }
@@ -70,7 +73,7 @@ class RecoTrack : public TObject {
   /// measurement to the UBT, or from its last one to the timing detector,
   /// as given by ActsStrawTracker::ExtrapolateToZ: position (cm), momentum
   /// (GeV), the 6x6 (x, y, z, px, py, pz) covariance as its upper triangle
-  /// in row-major order (21 elements; NaN if not 21) and the signed path
+  /// in row-major order (21 elements; empty if not 21) and the signed path
   /// length (cm) from that measurement to the plane.
   void SetUBTExtrapolation(const TVector3& position, const TVector3& momentum,
                            const std::vector<Double_t>& covariance,

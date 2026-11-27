@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <limits>
 #include <utility>
 
 namespace SHiP {
@@ -76,7 +75,7 @@ void setExtrapolation(const TVector3& position, const TVector3& momentum,
   if (covariance.size() == kCovSize) {
     cov = covariance;
   } else {
-    cov.assign(kCovSize, std::numeric_limits<Double_t>::quiet_NaN());
+    cov.clear();  // no covariance: empty, as when the setter is never called
   }
 }
 

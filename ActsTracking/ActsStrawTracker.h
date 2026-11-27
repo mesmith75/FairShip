@@ -95,8 +95,8 @@ class ActsStrawTracker {
                         Double_t& pathLength) const;
 
   /// Path length in cm through the field from the first to the last fitted
-  /// measurement of a track, or -1 if it has fewer than two or the
-  /// propagation fails
+  /// measurement of a track, or NaN if it has fewer than two or the
+  /// propagation fails (as RecoTrack::GetTrackLength reports a missing value)
   Double_t TrackLength(Int_t track) const;
 
   /// Number of straws found in the geometry

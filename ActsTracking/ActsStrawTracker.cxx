@@ -29,9 +29,9 @@
 #include "Acts/Propagator/Propagator.hpp"
 #include "Acts/Propagator/VoidNavigator.hpp"
 #include "Acts/Surfaces/PlaneSurface.hpp"
-#include "Acts/TrackFitting/GainMatrixSmoother.hpp"
 #include "Acts/TrackFitting/GainMatrixUpdater.hpp"
 #include "Acts/TrackFitting/KalmanFitter.hpp"
+#include "Acts/TrackFitting/MbfSmoother.hpp"
 #include "Acts/Utilities/CalibrationContext.hpp"
 #include "Acts/Utilities/Logger.hpp"
 #include "Acts/Utilities/UnitVectors.hpp"
@@ -279,8 +279,8 @@ struct ActsStrawTracker::Impl {
     extensions.calibrator.connect<&Impl::calibrate>(this);
     extensions.updater
         .connect<&Acts::GainMatrixUpdater::operator()<Trajectory>>(&updater);
-    extensions.smoother
-        .connect<&Acts::GainMatrixSmoother::operator()<Trajectory>>(&smoother);
+    extensions.smoother.connect<&Acts::MbfSmoother::operator()<Trajectory>>(
+        &smoother);
 
     // The magnet sits between stations 2 and 3
     for (const auto& [id, wire] : straws.wires()) {
@@ -371,8 +371,20 @@ struct ActsStrawTracker::Impl {
   extrapolateWithLength(const Extrapolator& propagator,
                         const Acts::BoundTrackParameters& start,
                         const Acts::Surface& target) const {
-    for (const auto direction :
-         {Acts::Direction::Forward(), Acts::Direction::Backward()}) {
+    // Try first the direction in which the straight line along the momentum
+    // meets the target. A propagation the wrong way only stops at the path
+    // limit, as the void navigator has no world boundary; the other
+    // direction stays as the fallback in case the field changes the answer.
+    const auto intersection =
+        target.intersect(gctx, start.position(gctx), start.direction())
+            .closest();
+    const bool behind =
+        intersection.isValid() && intersection.pathLength() < 0.;
+    const auto first =
+        behind ? Acts::Direction::Backward() : Acts::Direction::Forward();
+    const auto second =
+        behind ? Acts::Direction::Forward() : Acts::Direction::Backward();
+    for (const auto direction : {first, second}) {
       Extrapolator::Options<> options(gctx, mctx);
       options.pathLimit = kPathLimit;
       options.direction = direction;
@@ -430,7 +442,12 @@ struct ActsStrawTracker::Impl {
   KalmanFitter fitter;
   Extrapolator extrapolator;
   Acts::GainMatrixUpdater updater;
-  Acts::GainMatrixSmoother smoother;
+  /// The gain-matrix smoother inverts the predicted covariance, which is
+  /// nearly singular in the magnet: there, the bending angle is almost fully
+  /// correlated with the poorly known q/p. Below about 10 GeV/c the smoothed
+  /// covariance then stops being positive definite. The modified
+  /// Bryson-Frazier smoother only inverts the residual covariance.
+  Acts::MbfSmoother smoother;
   Acts::KalmanFitterExtensions<Trajectory> extensions;
   Acts::GeometryContext gctx =
       Acts::GeometryContext::dangerouslyDefaultConstruct();
@@ -438,8 +455,12 @@ struct ActsStrawTracker::Impl {
   Acts::CalibrationContext cctx;
   std::vector<StrawMeasurement> measurements;
   TrackContainer tracks;
-  /// Measurements of the fitted states of each track, ordered along it
+  /// Measurements given to the final fit of each track, ordered in z. The
+  /// ambiguity resolution in FindTracks counts and compares these.
   std::vector<std::vector<Int_t>> trackMeasurements;
+  /// Measurements of the fitted states of each track, ordered along it: those
+  /// of trackMeasurements less any surface the fit skipped
+  std::vector<std::vector<Int_t>> fittedTrackMeasurements;
 };
 
 ActsStrawTracker::ActsStrawTracker(const TGeoManager* geometry,
@@ -456,6 +477,7 @@ void ActsStrawTracker::ClearEvent() {
   fImpl->measurements.clear();
   fImpl->tracks.clear();
   fImpl->trackMeasurements.clear();
+  fImpl->fittedTrackMeasurements.clear();
 }
 
 Int_t ActsStrawTracker::AddMeasurement(Int_t detectorId, Double_t driftRadius,
@@ -600,7 +622,7 @@ Int_t ActsStrawTracker::Impl::fit(const TrackCandidate& candidate,
     std::vector<std::pair<double, Int_t>> kept;
     const auto proxy = tracks.getTrack(*track);
     for (const auto state : proxy.trackStatesReversed()) {
-      if (!state.hasUncalibratedSourceLink() || !state.hasSmoothed()) {
+      if (!isFittedMeasurement(state)) {
         continue;
       }
       const auto index = static_cast<Int_t>(
@@ -623,7 +645,8 @@ Int_t ActsStrawTracker::Impl::fit(const TrackCandidate& candidate,
       kept.emplace_back(m.wire->z, index);
     }
     if (!changed || refit == kMaxRefits) {
-      trackMeasurements.push_back(fittedMeasurements(*track));
+      trackMeasurements.push_back(indices);
+      fittedTrackMeasurements.push_back(fittedMeasurements(*track));
       return static_cast<Int_t>(*track);
     }
     // Refit from the fitted parameters, with the seed uncertainties so the
@@ -704,6 +727,7 @@ Int_t ActsStrawTracker::FindTracks() {
             });
   impl.tracks.clear();
   impl.trackMeasurements.clear();
+  impl.fittedTrackMeasurements.clear();
   for (const Fitted* f : accepted) {
     impl.fit(candidates[f->candidate], hits);
   }
@@ -718,11 +742,11 @@ Int_t ActsStrawTracker::FitCandidate(const std::vector<Int_t>& measurements) {
 }
 
 std::vector<Int_t> ActsStrawTracker::GetTrackMeasurements(Int_t track) const {
-  if (track < 0 ||
-      static_cast<std::size_t>(track) >= fImpl->trackMeasurements.size()) {
+  if (track < 0 || static_cast<std::size_t>(track) >=
+                       fImpl->fittedTrackMeasurements.size()) {
     throw std::out_of_range("ActsStrawTracker: track index out of range");
   }
-  return fImpl->trackMeasurements[track];
+  return fImpl->fittedTrackMeasurements[track];
 }
 
 Int_t ActsStrawTracker::GetNTracks() const {
@@ -931,12 +955,13 @@ Double_t ActsStrawTracker::TrackLength(Int_t track) const {
   const auto first = impl.endSmoothedParameters(track, false);
   const auto last = impl.endSmoothedParameters(track, true);
   if (&first.referenceSurface() == &last.referenceSurface()) {
-    return -1.;  // a single fitted measurement
+    // a single fitted measurement
+    return std::numeric_limits<Double_t>::quiet_NaN();
   }
   const auto result = impl.extrapolateWithLength(impl.extrapolator, first,
                                                  last.referenceSurface());
   if (!result) {
-    return -1.;
+    return std::numeric_limits<Double_t>::quiet_NaN();
   }
   return std::abs(result->second) / ActsFrame::kShipLength;
 }
