@@ -49,7 +49,6 @@ var namespaces_dup =
       [ "fitSingleGauss", "namespaceana__ShipMuon.html#a3e768c35214212fdf6fc9d7213a5e5a0", null ],
       [ "makeNicePrintout", "namespaceana__ShipMuon.html#aceb4435527f3eb61a1f396363700023f", null ],
       [ "makePlots", "namespaceana__ShipMuon.html#a3cd7ba816c370cc7e1155c8449d64d0b", null ],
-      [ "makeProd", "namespaceana__ShipMuon.html#a96d3303f21edf513f3ae3d141d7a6fd3", null ],
       [ "MergeRareEvents", "namespaceana__ShipMuon.html#a3a447f71694142541532694fca732361", null ],
       [ "muDISntuple", "namespaceana__ShipMuon.html#afb4c16b8c54b5f5830f52012d9f0027f", null ],
       [ "origin", "namespaceana__ShipMuon.html#a05e83c6aa9234009f5e43dda6be3e5f6", null ],
@@ -142,7 +141,9 @@ var namespaces_dup =
       [ "DIVERGENCE_MARGIN", "namespacecanonicaliseFieldMap.html#a66fbe4aa79e85762d10a11abcc0a2c7e", null ]
     ] ],
     [ "check_muonback_plane", "namespacecheck__muonback__plane.html", [
+      [ "check_from_origin", "namespacecheck__muonback__plane.html#a511c2a01a848732e41191c835efdfb70", null ],
       [ "close", "namespacecheck__muonback__plane.html#a0c90849dbd2e313477de0d28da899464", null ],
+      [ "input_muon_origins", "namespacecheck__muonback__plane.html#aa8b3fec7e7292c2904c904079d3df083", null ],
       [ "input_muons", "namespacecheck__muonback__plane.html#ad8a0e67815b6b34d25a66f136d48efbe", null ],
       [ "main", "namespacecheck__muonback__plane.html#ab54bb1e6c24fc3fe29ca558a8601f370", null ],
       [ "TOL", "namespacecheck__muonback__plane.html#a36d742e5474dc34d7ca7cfe9adb47a14", null ]
@@ -1013,9 +1014,8 @@ var namespaces_dup =
       [ "sigmaRatio", "namespaceproton__bremsstrahlung.html#a6d26ae53f2d9569530430a1b66b1a085", null ],
       [ "wba", "namespaceproton__bremsstrahlung.html#a695ec6be4f232306b1c304ab8bfc2eef", null ],
       [ "zeta", "namespaceproton__bremsstrahlung.html#ac8d68997530cee631a8f823867dd96ce", null ],
-      [ "mProton", "namespaceproton__bremsstrahlung.html#ae3b95b849d91a62e6d5819f662a86f2b", null ],
-      [ "protonEnergy", "namespaceproton__bremsstrahlung.html#a97876c92837019c17bb67ac9ac1ad120", null ],
-      [ "protonMomentum", "namespaceproton__bremsstrahlung.html#a47e461cd92265e129840b8b3f5e64edb", null ]
+      [ "mProton", "namespaceproton__bremsstrahlung.html#a9cb491c098d02472be4ab936e8be9e9d", null ],
+      [ "protonMomentum", "namespaceproton__bremsstrahlung.html#a9cc61eade70da501182c1a94361f7659", null ]
     ] ],
     [ "Pythia8", "namespacePythia8.html", null ],
     [ "pythia8_conf", "namespacepythia8__conf.html", [
@@ -1047,11 +1047,7 @@ var namespaces_dup =
     [ "pythia8darkphoton_conf", "namespacepythia8darkphoton__conf.html", [
       [ "addDPtoROOT", "namespacepythia8darkphoton__conf.html#a2d210c1850611efa3f2d94cfed4a549d", null ],
       [ "configure", "namespacepythia8darkphoton__conf.html#acd520394960a5dfa80c744de77b559f4", null ],
-      [ "manipulatePhysics", "namespacepythia8darkphoton__conf.html#a7aa8f7540430e7572460a9e92b5082e3", null ],
-      [ "eta1mass", "namespacepythia8darkphoton__conf.html#a7ce8c8aa53e93dfe5afaa43e2f0901b6", null ],
-      [ "etamass", "namespacepythia8darkphoton__conf.html#a4e665f9019e795ebc2533973bbe5a2a1", null ],
-      [ "omegamass", "namespacepythia8darkphoton__conf.html#abf09dd3a8d5afdafed0abf06741d1fed", null ],
-      [ "pi0mass", "namespacepythia8darkphoton__conf.html#a30ec2a38b1c060549969ba2c6703c113", null ]
+      [ "manipulatePhysics", "namespacepythia8darkphoton__conf.html#a7aa8f7540430e7572460a9e92b5082e3", null ]
     ] ],
     [ "PythiaList", "namespacePythiaList.html", [
       [ "id", "namespacePythiaList.html#a9c4dcba5de0e5687d6d032e471c97779", null ],
@@ -1106,7 +1102,6 @@ var namespaces_dup =
       [ "ap", "namespacerun__fixedTarget.html#afd2103e61d77fb2af4fb03c269b70870", null ],
       [ "args", "namespacerun__fixedTarget.html#a662a9a9869bd1c3d220c638d0a0eb271", null ],
       [ "beauty", "namespacerun__fixedTarget.html#a0c85c49a7d2a826a1546503659f48708", null ],
-      [ "BooleanOptionalAction", "namespacerun__fixedTarget.html#af456af4c4bac33f8b8ba95ab99319708", null ],
       [ "cave", "namespacerun__fixedTarget.html#a35a66fce1dfe0e1a63f1da4e1c02fc8c", null ],
       [ "charm", "namespacerun__fixedTarget.html#ac90e8784f1df97ed6d22cbfb15202420", null ],
       [ "charmInputFile", "namespacerun__fixedTarget.html#accca7dd8bbe46e322f0d0d370d827f63", null ],
@@ -1124,7 +1119,6 @@ var namespaces_dup =
       [ "ds", "namespacerun__fixedTarget.html#aa5bc42f75f97f070ce6f0d119cb72d8a", null ],
       [ "dy", "namespacerun__fixedTarget.html#a3112a5faf6aba672ca6db63ae2691c5c", null ],
       [ "e13", "namespacerun__fixedTarget.html#a05d4d5d811ac982fb950c0e77dff935b", null ],
-      [ "False", "namespacerun__fixedTarget.html#ad50662eb5b8a53f8ea74c76843ad04f6", null ],
       [ "ff", "namespacerun__fixedTarget.html#a19a471f3f243f19b46791b725612a06d", null ],
       [ "fHeader", "namespacerun__fixedTarget.html#abb198cfaf268451c0899cebf70da5dc4", null ],
       [ "fieldMaker", "namespacerun__fixedTarget.html#afe07e05753c497787b09b52e737294e0", null ],
@@ -1495,7 +1489,7 @@ var namespaces_dup =
       [ "debugging", "namespacerunPythia8.html#a6790ed3261cc0c5b3db0280d05f32ac2", null ],
       [ "muflux", "namespacerunPythia8.html#a7e4ed622839ca085a33ce945da6312b8", null ],
       [ "na50", "namespacerunPythia8.html#aee8ad9ec7b436a89728d499ec2bfe518", null ],
-      [ "yBeam", "namespacerunPythia8.html#a0773b179ce66354584f56325e5da1bc0", null ],
+      [ "yBeam", "namespacerunPythia8.html#a9591bdd98941e97adc6c4d508933d39c", null ],
       [ "A", "namespacerunPythia8.html#a527266378c7f0299bad9b3c32d02d15b", null ],
       [ "action", "namespacerunPythia8.html#ad69d0c69790bfb569c4217571c0807e6", null ],
       [ "cosCS", "namespacerunPythia8.html#a54c0517d8b951828c7d0b1842d8961b2", null ],
@@ -1550,6 +1544,7 @@ var namespaces_dup =
     [ "SciFiMapping", "namespaceSciFiMapping.html", "namespaceSciFiMapping" ],
     [ "SHiP", "namespaceSHiP.html", "namespaceSHiP" ],
     [ "ShipAna", "namespaceShipAna.html", [
+      [ "_vect3", "namespaceShipAna.html#ac1efa50dae64dae3979da5f05ef83b9b", null ],
       [ "access2SmearedHits", "namespaceShipAna.html#a10c3eb01a16ffd19be976f81ba358ef5", null ],
       [ "checkFiducialVolume", "namespaceShipAna.html#a97bfebdc239f62e34eb996a51c0a04ec", null ],
       [ "checkHNLorigin", "namespaceShipAna.html#a4c1c4e01ebaf63f5f6e25eba557eea8b", null ],
@@ -1558,6 +1553,7 @@ var namespaces_dup =
       [ "getPtruthFirst", "namespaceShipAna.html#a49a051b5e84990d6249dd8f23d7c99b7", null ],
       [ "HNLKinematics", "namespaceShipAna.html#a5c2b78f43eecd0a4f18e5828ebd0aeb8", null ],
       [ "ImpactParameter", "namespaceShipAna.html#a9fd214635803d1754bb70d65b6c28665", null ],
+      [ "ImpactParameterVector", "namespaceShipAna.html#ae7b5e64de8bbdc15b517271afec89f3e", null ],
       [ "isInFiducial", "namespaceShipAna.html#af21cccbd48480f3b1d8f0b63da03502f", null ],
       [ "makePlots", "namespaceShipAna.html#a1ed05d17b9b3ae35de0634df939a1e6c", null ],
       [ "match2HNL", "namespaceShipAna.html#a68e11b162bfe00be318b9bc149895b93", null ],
@@ -1928,6 +1924,7 @@ var namespaces_dup =
     [ "study_GammaConv", "namespacestudy__GammaConv.html", "namespacestudy__GammaConv" ],
     [ "study_muMSC", "namespacestudy__muMSC.html", "namespacestudy__muMSC" ],
     [ "study_thinTarget", "namespacestudy__thinTarget.html", "namespacestudy__thinTarget" ],
+    [ "test_analysis_toolkit", "namespacetest__analysis__toolkit.html", "namespacetest__analysis__toolkit" ],
     [ "test_caloScoringPlanePID", "namespacetest__caloScoringPlanePID.html", [
       [ "config", "namespacetest__caloScoringPlanePID.html#aa4f431aa09983a937e2ac803986da45c", null ],
       [ "ROOT", "namespacetest__caloScoringPlanePID.html#aa228b22955f0fd8ddd006ed1da44feb9", null ],
