@@ -731,8 +731,11 @@ def configure(run, ship_geo, geofile: str | None = None):
     detectorList.append(timeDet)
 
     # -----   Magnetic field   -------------------------------------------
+    print("Before field")
     if not hasattr(ship_geo.Bfield, "fieldMap"):
+        print("No field")
         if ship_geo.strawDesign == 4 or ship_geo.strawDesign == 10:
+            print("errr")
             fMagField = ROOT.ShipBellField(
                 "wilfried",
                 ship_geo.Bfield.max,
@@ -741,6 +744,7 @@ def configure(run, ship_geo, geofile: str | None = None):
                 ship_geo.Yheight / 2.0 * u.m,
             )
         else:
+            print("orrr")
             fMagField = ROOT.ShipBellField(
                 "wilfried",
                 ship_geo.Bfield.max,
@@ -748,6 +752,7 @@ def configure(run, ship_geo, geofile: str | None = None):
                 1,
                 ship_geo.Yheight / 2.0 * u.m,
             )
+        print("Setting field")
         run.SetField(fMagField)
         ROOT.SetOwnership(fMagField, False)  # C++ FairRunSim takes ownership
 
